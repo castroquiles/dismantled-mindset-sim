@@ -10,7 +10,7 @@ def plot_fragmentation_lines(sim, save_path=None, show=True):
     F = sim.fragmentation_matrix
     T, N = F.shape
     fig, ax = plt.subplots(figsize=(10, 5))
-    colours = cm.get_cmap("tab10", N)
+    colours = plt.get_cmap("tab10", N)
     for i in range(N):
         ax.plot(np.arange(T), F[:, i], label=f"Node {i}", color=colours(i), linewidth=1.8)
     ax.set_xlabel("Time Step"); ax.set_ylabel("Fragmentation $f_i$")
@@ -60,7 +60,7 @@ def plot_power_redistribution(sim, save_path=None, show=True):
     P = sim.power_matrix
     T, N = P.shape
     fig, ax = plt.subplots(figsize=(10, 5))
-    colours = cm.get_cmap("tab10", N)
+    colours = plt.get_cmap("tab10", N)
     for i in range(N):
         ax.plot(np.arange(T), P[:, i], label=f"Node {i}", color=colours(i), linewidth=1.8)
     ax.axhline(np.mean(P[0]), color="black", linewidth=1.5, linestyle=":", label="Initial mean")
