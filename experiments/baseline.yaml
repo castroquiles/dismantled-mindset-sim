@@ -1,0 +1,9 @@
+# Default baseline configuration matching run_simulation.py defaults
+n_nodes: 10
+n_steps: 50
+alpha: 0.1
+beta: 0.05
+gamma: 0.3
+intervention_value: 0.1
+seed: 42
+out_dir: results

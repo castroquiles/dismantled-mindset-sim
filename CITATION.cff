@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this simulation repository in research, please cite it alongside the associated Zenodo and SSRN works."
+title: "Dismantled Mindset Simulation (dismantled-mindset-sim)"
+type: software
+authors:
+  - family-names: "Castro Quiles"
+    given-names: "Felipe"
+repository-code: "https://github.com/castroquiles/dismantled-mindset-sim"
+doi: "10.5281/zenodo.20466800"
+keywords:
+  - dismantled-mindset-theory
+  - agent-based-simulation
+  - network-dynamics
+  - algorithmic-amplification

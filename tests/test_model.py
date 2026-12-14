@@ -44,3 +44,15 @@ def test_custom_intervention_vector():
     iv = np.array([0.0, 0.5, 0.0, 0.5, 0.0, 0.5])
     sim = DismantledMindsetSimulation(SimulationConfig(n_nodes=6, intervention_vector=iv, seed=1)).run()
     assert sim.fragmentation_matrix.shape[1] == 6
+
+
+def test_deterministic_seed_and_visualise(tmp_path):
+    from model import SimulationConfig, DismantledMindsetSimulation
+    from visualise import save_all
+    cfg = SimulationConfig(n_nodes=6, n_steps=10, seed=42)
+    s1 = DismantledMindsetSimulation(cfg).run()
+    s2 = DismantledMindsetSimulation(cfg).run()
+    assert s1.metrics["avg_fragmentation"] == s2.metrics["avg_fragmentation"]
+    assert s1.metrics["avg_coherence"] == s2.metrics["avg_coherence"]
+    save_all(s1, out_dir=str(tmp_path))
+    assert any(tmp_path.glob("*.png"))
