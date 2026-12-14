@@ -56,3 +56,18 @@ def test_deterministic_seed_and_visualise(tmp_path):
     assert s1.metrics["avg_coherence"] == s2.metrics["avg_coherence"]
     save_all(s1, out_dir=str(tmp_path))
     assert any(tmp_path.glob("*.png"))
+
+
+def test_sweep_script_outputs_csv(tmp_path, monkeypatch):
+    import csv, shutil, subprocess, sys
+    repo_root = Path(__file__).resolve().parent.parent
+    work_dir = tmp_path / "repo"
+    shutil.copytree(repo_root, work_dir, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", "results"))
+    out_csv = work_dir / "results" / "sweep_summary.csv"
+    monkeypatch.chdir(work_dir)
+    subprocess.run([sys.executable, "sweep.py"], check=True)
+    assert out_csv.exists()
+    with out_csv.open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 27
+    assert {"seed", "gamma", "intervention_value", "final_avg_fragmentation", "final_avg_coherence", "hit_upper_clip", "hit_lower_clip"}.issubset(rows[0].keys())
